@@ -833,100 +833,120 @@ button:hover {
   }
 }
 
-/* VIP Cinema Ticket & Velvet Premiere Pass Styling for Media Cards */
-.media-card {
-  position: relative;
-  border-radius: 20px;
-  background:
-    radial-gradient(circle at 22% 0%, rgba(255, 251, 235, 0.14), transparent 55%),
-    linear-gradient(135deg, color-mix(in srgb, var(--card-tint, #1e293b) 55%, #0f172a) 0%, rgba(15, 21, 36, 0.96) 100%);
-  border: 1.5px solid rgba(245, 158, 11, 0.32);
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.46),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  overflow: visible;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+/* Cinema Display Typography & Outer Movie/Show Card Character */
+body {
+  font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.media-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(245, 158, 11, 0.72);
-  box-shadow:
-    0 18px 36px rgba(0, 0, 0, 0.6),
-    0 0 22px rgba(245, 158, 11, 0.18);
+.rail-card h2,
+.section-header h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.38rem;
+  letter-spacing: 0.06em;
+  font-weight: 400;
 }
 
-/* Ticket Perforation Seam & Top/Bottom Punch Notches between Poster & Info */
+/* Restore clean full-bleed poster thumbnail */
 .card-poster-wrap {
-  position: relative;
-  padding: 0.75rem;
-  border-right: 1.5px dashed rgba(245, 158, 11, 0.34);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0;
+  border-right: none;
+  display: block;
 }
 
 .card-poster-wrap::before,
 .card-poster-wrap::after {
-  content: "";
-  position: absolute;
-  right: -8px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #0b101d;
-  border: 1.5px solid rgba(245, 158, 11, 0.34);
-  z-index: 3;
+  display: none;
 }
 
-.card-poster-wrap::before {
-  top: -8px;
-}
-
-.card-poster-wrap::after {
-  bottom: -8px;
-}
-
-/* Film-Frame Styling Around Movie & Show Posters */
 .card-poster {
-  border-radius: 12px;
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
-  transition: transform 0.22s ease;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .media-card:hover .card-poster {
-  transform: scale(1.03);
+  transform: none;
 }
 
-/* Marquee Title & Subtle Ticket Stub Accent inside Card Body */
-.card-body {
-  padding: 0.95rem 1.05rem;
+/* Outer Card Container: Art-Deco Cinema Marquee Frame & Velvet Spotlight */
+.media-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 55%),
+    linear-gradient(145deg, color-mix(in srgb, var(--card-tint, #1e293b) 62%, #0b101d) 0%, rgba(13, 19, 34, 0.97) 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.36);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 3px rgba(245, 158, 11, 0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Subtle Film-Strip Sprocket Trim along Top Edge of Outer Card */
+.media-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.45) 0px,
+    rgba(245, 158, 11, 0.45) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  opacity: 0.65;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.media-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(251, 191, 36, 0.78);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.62),
+    0 0 22px rgba(245, 158, 11, 0.2),
+    inset 0 0 0 3px rgba(245, 158, 11, 0.16);
+}
+
+/* Movie Poster Display Font for Card Titles */
 .card-title-row h3 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.48rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
   color: #fffbeb;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .media-meta {
-  color: rgba(253, 230, 138, 0.78);
-  font-weight: 500;
+  color: rgba(253, 230, 138, 0.82);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
 }
 
 /* Premiere Pass Watchlist Button */
 .watchlist-btn {
   border-radius: 12px;
-  background: rgba(15, 21, 36, 0.72);
-  border: 1px solid rgba(245, 158, 11, 0.38);
+  background: rgba(15, 21, 36, 0.75);
+  border: 1px solid rgba(245, 158, 11, 0.4);
   color: #fde68a;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   transition: all 0.16s ease;
 }
 
 .watchlist-btn:hover {
-  background: rgba(245, 158, 11, 0.2);
+  background: rgba(245, 158, 11, 0.22);
   border-color: #fbbf24;
   color: #ffffff;
 }
