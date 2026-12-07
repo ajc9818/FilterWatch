@@ -998,3 +998,34 @@ body {
   background-position: var(--bg-x, 0px) var(--bg-y, 0px) !important;
   transition: background-position 0.12s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Fix AI Suggestions Dropdown Layering Above Streaming Result Cards */
+.search-panel {
+  position: relative;
+  z-index: 100 !important;
+  overflow: visible !important;
+}
+
+.search-input-wrap {
+  position: relative;
+  z-index: 105 !important;
+}
+
+.ai-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 999 !important;
+  background: linear-gradient(180deg, #270d16 0%, #140a16 100%) !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(251, 191, 36, 0.25) !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.88) !important;
+  overflow: hidden;
+}
+
+.center-stage .section-header,
+.results-grid,
+.media-card {
+  z-index: 1;
+}

@@ -792,3 +792,10 @@ hydrateCatalogPosters();
 
   requestAnimationFrame(animateParallax);
 })();
+
+// Dismiss AI dropdown when pressing Enter or Escape
+searchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === "Escape") {
+    aiDropdown.classList.add("hidden");
+  }
+});
