@@ -1,4 +1,4 @@
-// FilterWatch Processing Layer: Search, Access-Tier Filtering, Subscription Matching & Watchlist
+// FilterWatch Processing Layer: Posters, Color-Matched Cards & Brand Icon Badges
 
 const state = {
   query: "",
@@ -7,6 +7,43 @@ const state = {
   activeSubs: new Set(["Netflix", "Hulu", "Prime Video"]),
   watchlist: JSON.parse(localStorage.getItem("filterwatch_list") || "[]")
 };
+
+// Brand Icon Dictionary (Monogram / Logo Badges for Streaming Services)
+const PLATFORM_ICONS = {
+  "Netflix": { abbr: "N", bg: "#e50914", fg: "#ffffff", style: "font-weight:900;font-size:1.05rem;" },
+  "Hulu": { abbr: "hulu", bg: "#1ce783", fg: "#04130b", style: "font-weight:900;font-size:0.72rem;letter-spacing:-0.03em;" },
+  "Max": { abbr: "max", bg: "#002be7", fg: "#ffffff", style: "font-weight:800;font-size:0.74rem;" },
+  "Disney+": { abbr: "D+", bg: "#113ccf", fg: "#ffffff", style: "font-weight:800;font-size:0.85rem;" },
+  "Prime Video": { abbr: "prime", bg: "#00a8e1", fg: "#ffffff", style: "font-weight:800;font-size:0.68rem;" },
+  "Peacock": { abbr: "P", bg: "#000000", fg: "#facc15", style: "font-weight:900;font-size:1rem;border:1px solid #facc15;" },
+  "Apple TV+": { abbr: "tv+", bg: "#1c1c1e", fg: "#ffffff", style: "font-weight:700;font-size:0.76rem;border:1px solid #52525b;" },
+  "Crunchyroll": { abbr: "CR", bg: "#f47521", fg: "#ffffff", style: "font-weight:900;font-size:0.8rem;" },
+  "Paramount+": { abbr: "P+", bg: "#0064ff", fg: "#ffffff", style: "font-weight:800;font-size:0.85rem;" },
+  "Tubi": { abbr: "tubi", bg: "#fa382f", fg: "#ffffff", style: "font-weight:900;font-size:0.72rem;" },
+  "Pluto TV": { abbr: "pluto", bg: "#fff200", fg: "#111111", style: "font-weight:900;font-size:0.66rem;" }
+};
+
+function getBrandBadge(platformName) {
+  const brand = PLATFORM_ICONS[platformName];
+  if (brand) {
+    return `<span class="brand-icon" style="background:${brand.bg};color:${brand.fg};${brand.style}" title="${platformName}">${brand.abbr}</span>`;
+  }
+  const initials = platformName.slice(0, 3).toUpperCase();
+  return `<span class="brand-icon" style="background:#334155;color:#f8fafc;font-size:0.72rem;font-weight:800;" title="${platformName}">${initials}</span>`;
+}
+
+// Generate an illustrated SVG fallback poster if an external image fails to load
+function getFallbackPosterDataUri(title, color) {
+  const safeTitle = title.replace(/&/g, "and").slice(0, 22);
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='240' viewBox='0 0 160 240'>
+    <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${color}'/><stop offset='100%' stop-color='#0f172a'/></linearGradient></defs>
+    <rect width='160' height='240' fill='url(#g)'/>
+    <circle cx='80' cy='85' r='32' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='3'/>
+    <polygon points='73,72 73,98 96,85' fill='rgba(255,255,255,0.75)'/>
+    <text x='80' y='155' fill='#ffffff' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>${safeTitle}</text>
+  </svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
 
 // DOM References
 const searchInput = document.getElementById("search-input");
@@ -20,7 +57,6 @@ const resultsCount = document.getElementById("results-count");
 const watchlistContainer = document.getElementById("watchlist-container");
 const watchlistCount = document.getElementById("watchlist-count");
 
-// Rank availability options: Free first, then Your Subscriptions, then Other Subs, then Rent/Buy
 function rankAvailability(item) {
   return [...item.availability].sort((a, b) => {
     const score = (opt) => {
@@ -33,22 +69,20 @@ function rankAvailability(item) {
   });
 }
 
-// Determine best summary badge for a title
 function getBestAccessSummary(sortedOptions) {
   const freeOpt = sortedOptions.find((o) => o.tier === "free");
   if (freeOpt) return { text: `FREE on ${freeOpt.platform}`, badgeClass: "badge-free" };
 
   const mySubOpt = sortedOptions.find((o) => o.tier === "sub" && state.activeSubs.has(o.platform));
-  if (mySubOpt) return { text: `Included on Your ${mySubOpt.platform}`, badgeClass: "badge-yours" };
+  if (mySubOpt) return { text: `On Your ${mySubOpt.platform}`, badgeClass: "badge-yours" };
 
   const anySubOpt = sortedOptions.find((o) => o.tier === "sub");
-  if (anySubOpt) return { text: `Subscription (${anySubOpt.platform})`, badgeClass: "badge-sub" };
+  if (anySubOpt) return { text: `${anySubOpt.platform} Sub`, badgeClass: "badge-sub" };
 
   const rentOpt = sortedOptions[0];
-  return { text: rentOpt ? `${rentOpt.price}` : "Rent / Buy", badgeClass: "badge-rent" };
+  return { text: rentOpt ? `${rentOpt.price} Rent` : "Rent / Buy", badgeClass: "badge-rent" };
 }
 
-// Render cards to the DOM
 function renderResults(items, isLiveFallback = false) {
   resultsCount.textContent = `${items.length} title${items.length === 1 ? "" : "s"} found`;
 
@@ -69,47 +103,60 @@ function renderResults(items, isLiveFallback = false) {
         state.tier === "all" ? sorted : sorted.filter((opt) => opt.tier === state.tier);
       const summary = getBestAccessSummary(sorted);
       const isSaved = state.watchlist.some((w) => w.title === item.title);
+      const cardTint = item.themeColor || "#1e293b";
+      const fallbackUri = getFallbackPosterDataUri(item.title, cardTint);
+      const posterSrc = item.poster || fallbackUri;
 
-      const rowsHtml = filteredOptions
+      const iconsHtml = filteredOptions
         .map((opt) => {
           const isOwned = opt.tier === "sub" && state.activeSubs.has(opt.platform);
+          const priceLabel =
+            opt.tier === "free" ? "FREE" : opt.tier === "sub" ? "SUB" : opt.price;
+
           return `
-            <li class="platform-row ${isOwned ? "owned-plan" : ""}">
-              <div class="platform-name">
-                <strong>${opt.platform}</strong>
-                ${isOwned ? '<span class="owned-tag">✓ Your Plan</span>' : ""}
-              </div>
-              <div class="platform-price">
-                <span class="tier-pill tier-${opt.tier}">${opt.label}</span>
-                <span class="price-text">${opt.price}</span>
-              </div>
-            </li>
+            <div class="platform-chip ${isOwned ? "owned-chip" : ""}" title="${opt.platform} — ${opt.label} (${opt.price})">
+              ${getBrandBadge(opt.platform)}
+              <span class="chip-tag tier-${opt.tier}">${priceLabel}</span>
+              ${isOwned ? '<span class="chip-check">✓</span>' : ""}
+            </div>
           `;
         })
         .join("");
 
       return `
-        <article class="media-card">
-          <div class="card-top">
-            <div>
-              <span class="media-meta">${item.type} • ${item.year} • ${item.genre}</span>
-              <h3>${item.title} ${isLiveFallback ? '<span class="live-tag">Live API</span>' : ""}</h3>
-            </div>
-            <span class="summary-badge ${summary.badgeClass}">${summary.text}</span>
+        <article class="media-card" style="--card-tint: ${cardTint};">
+          <div class="card-poster-wrap">
+            <img
+              src="${posterSrc}"
+              alt="${item.title} poster"
+              class="card-poster"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${fallbackUri}';"
+            >
           </div>
 
-          <ul class="platform-list">
-            ${rowsHtml}
-          </ul>
+          <div class="card-body">
+            <div class="card-header-block">
+              <div class="card-title-row">
+                <h3>${item.title} ${isLiveFallback ? '<span class="live-tag">Live</span>' : ""}</h3>
+                <span class="summary-badge ${summary.badgeClass}">${summary.text}</span>
+              </div>
+              <span class="media-meta">${item.type} • ${item.year} • ${item.genre}</span>
+            </div>
 
-          <div class="card-actions">
-            <button
-              type="button"
-              class="watchlist-btn ${isSaved ? "saved" : ""}"
-              onclick="toggleWatchlist('${item.title.replace(/'/g, "\\'")}', '${summary.text.replace(/'/g, "\\'")}')"
-            >
-              ${isSaved ? "✓ In Watchlist" : "+ Watchlist"}
-            </button>
+            <div class="platform-icons-row">
+              ${iconsHtml}
+            </div>
+
+            <div class="card-actions">
+              <button
+                type="button"
+                class="watchlist-btn ${isSaved ? "saved" : ""}"
+                onclick="toggleWatchlist('${item.title.replace(/'/g, "\\'")}', '${summary.text.replace(/'/g, "\\'")}')"
+              >
+                ${isSaved ? "✓ In Watchlist" : "+ Watchlist"}
+              </button>
+            </div>
           </div>
         </article>
       `;
@@ -117,7 +164,7 @@ function renderResults(items, isLiveFallback = false) {
     .join("");
 }
 
-// Live fallback search using keyless TVmaze API when query is not in local catalog
+// Live fallback search using keyless TVmaze API (includes real show posters)
 async function fetchLiveFallback(query) {
   try {
     const res = await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`);
@@ -132,7 +179,7 @@ async function fetchLiveFallback(query) {
       const networkName =
         (show.webChannel && show.webChannel.name) ||
         (show.network && show.network.name) ||
-        "Prime Video / Digital";
+        "Prime Video";
       const isFreeNetwork = ["Tubi", "Pluto TV", "The CW", "PBS"].includes(networkName);
 
       return {
@@ -141,19 +188,20 @@ async function fetchLiveFallback(query) {
         year: show.premiered ? show.premiered.slice(0, 4) : "N/A",
         type: "TV Show",
         genre: show.genres && show.genres.length ? show.genres.join(" / ") : "Series",
-        rating: "TV",
+        themeColor: "#312e81",
+        poster: show.image ? show.image.medium : "",
         availability: [
           {
             platform: networkName,
             tier: isFreeNetwork ? "free" : "sub",
-            label: isFreeNetwork ? "Free with Ads" : "Network / Subscription",
-            price: isFreeNetwork ? "FREE" : "$0.00 (w/ Plan)"
+            label: isFreeNetwork ? "Free with Ads" : "Included with Subscription",
+            price: isFreeNetwork ? "Free" : "$0.00"
           },
           {
             platform: "Prime Video",
             tier: "rent",
             label: "Rent / Buy",
-            price: "$2.99 / Ep"
+            price: "$2.99"
           }
         ]
       };
@@ -172,7 +220,6 @@ async function fetchLiveFallback(query) {
   }
 }
 
-// Main Filter & Search Pipeline
 function updateView() {
   const q = state.query.trim().toLowerCase();
 
@@ -197,7 +244,6 @@ function updateView() {
   }
 }
 
-// Watchlist Management
 function toggleWatchlist(title, bestOffer) {
   const index = state.watchlist.findIndex((item) => item.title === title);
   if (index >= 0) {
@@ -233,7 +279,6 @@ function renderWatchlist() {
     .join("");
 }
 
-// Event Listeners
 searchInput.addEventListener("input", (e) => {
   state.query = e.target.value;
   updateView();
@@ -283,6 +328,5 @@ subCheckboxes.forEach((cb) => {
   });
 });
 
-// Initialize on load
 renderWatchlist();
 updateView();

@@ -1,4 +1,4 @@
-/* FilterWatch Presentation Layer: Cinema Doodle Backdrop & Marquee Theme */
+/* FilterWatch Presentation Layer: Cinema Doodle Backdrop, Poster Cards & Brand Icons */
 :root {
   --bg-main: #182032;
   --bg-card: rgba(20, 26, 42, 0.94);
@@ -8,14 +8,14 @@
   --text-muted: #a3b1cc;
   --accent-gold: #f59e0b;
   --accent-crimson: #e11d48;
-  --badge-free-bg: rgba(16, 185, 129, 0.18);
+  --badge-free-bg: rgba(16, 185, 129, 0.22);
   --badge-free-text: #34d399;
-  --badge-yours-bg: rgba(245, 158, 11, 0.2);
+  --badge-yours-bg: rgba(245, 158, 11, 0.24);
   --badge-yours-text: #fbbf24;
-  --badge-sub-bg: rgba(168, 85, 247, 0.2);
-  --badge-sub-text: #c084fc;
-  --badge-rent-bg: rgba(225, 29, 72, 0.2);
-  --badge-rent-text: #fb7185;
+  --badge-sub-bg: rgba(168, 85, 247, 0.22);
+  --badge-sub-text: #d8b4fe;
+  --badge-rent-bg: rgba(225, 29, 72, 0.22);
+  --badge-rent-text: #fda4af;
 }
 
 * {
@@ -29,7 +29,7 @@ body {
   background-color: var(--bg-main);
   background-image:
     radial-gradient(circle at top center, rgba(225, 29, 72, 0.14), transparent 55%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%235b9bd5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.28'%3E%3C!-- Film Reel --%3E%3Ccircle cx='58' cy='58' r='26'/%3E%3Ccircle cx='58' cy='58' r='6'/%3E%3Ccircle cx='58' cy='42' r='4'/%3E%3Ccircle cx='58' cy='74' r='4'/%3E%3Ccircle cx='42' cy='58' r='4'/%3E%3Ccircle cx='74' cy='58' r='4'/%3E%3Cpath d='M80 72 Q115 88 138 74'/%3E%3Cpath d='M74 82 Q112 98 135 84'/%3E%3C!-- Clapperboard --%3E%3Crect x='92' y='132' width='52' height='36' rx='4'/%3E%3Cpath d='M92 132 L142 116 L146 126 L94 140 Z'/%3E%3Cline x1='104' y1='128' x2='108' y2='137'/%3E%3Cline x1='120' y1='123' x2='124' y2='132'/%3E%3Cline x1='134' y1='119' x2='138' y2='127'/%3E%3C!-- Popcorn Bucket --%3E%3Cpolygon points='272,66 312,66 304,112 280,112'/%3E%3Cline x1='283' y1='66' x2='286' y2='112'/%3E%3Cline x1='292' y1='66' x2='292' y2='112'/%3E%3Cline x1='301' y1='66' x2='298' y2='112'/%3E%3Cpath d='M270 66 Q268 54 279 54 Q284 44 294 50 Q305 44 310 55 Q318 57 313 66'/%3E%3C!-- Movie Ticket --%3E%3Cpath d='M102 224 L138 224 L138 238 A5 5 0 0 0 138 248 L138 264 L102 264 L102 248 A5 5 0 0 0 102 238 Z'/%3E%3Cpolygon points='120,235 123,241 129,242 124,246 125,252 120,249 115,252 116,246 111,242 117,241'/%3E%3C!-- 3D Glasses --%3E%3Crect x='262' y='198' width='26' height='18' rx='3'/%3E%3Crect x='296' y='198' width='26' height='18' rx='3'/%3E%3Cpath d='M288 205 Q292 201 296 205'/%3E%3Cpath d='M262 202 L248 184'/%3E%3Cpath d='M322 202 L336 184'/%3E%3C!-- Soda Cup --%3E%3Cpolygon points='34,205 68,205 62,254 40,254'/%3E%3Crect x='30' y='199' width='42' height='6' rx='2'/%3E%3Cpolyline points='51,199 51,182 64,176'/%3E%3C!-- Film Strip --%3E%3Crect x='176' y='182' width='54' height='32' rx='3' transform='rotate(-15 203 198)'/%3E%3Cline x1='203' y1='182' x2='203' y2='214' transform='rotate(-15 203 198)'/%3E%3C!-- Second Ticket & Stars --%3E%3Crect x='74' y='302' width='58' height='28' rx='4' transform='rotate(-22 103 316)'/%3E%3Cpolygon points='205,62 208,69 215,70 210,75 211,82 205,78 199,82 200,75 195,70 202,69'/%3E%3Cpolygon points='214,296 217,303 224,304 219,309 220,316 214,312 208,316 209,309 204,304 211,303'/%3E%3Cpolygon points='312,306 315,312 321,313 316,317 317,323 312,320 307,323 308,317 303,313 309,312'/%3E%3Ccircle cx='168' cy='46' r='3'/%3E%3Ccircle cx='242' cy='142' r='3'/%3E%3Ccircle cx='162' cy='272' r='3'/%3E%3Ccircle cx='268' cy='274' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%235b9bd5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.28'%3E%3Ccircle cx='58' cy='58' r='26'/%3E%3Ccircle cx='58' cy='58' r='6'/%3E%3Ccircle cx='58' cy='42' r='4'/%3E%3Ccircle cx='58' cy='74' r='4'/%3E%3Ccircle cx='42' cy='58' r='4'/%3E%3Ccircle cx='74' cy='58' r='4'/%3E%3Cpath d='M80 72 Q115 88 138 74'/%3E%3Cpath d='M74 82 Q112 98 135 84'/%3E%3Crect x='92' y='132' width='52' height='36' rx='4'/%3E%3Cpath d='M92 132 L142 116 L146 126 L94 140 Z'/%3E%3Cline x1='104' y1='128' x2='108' y2='137'/%3E%3Cline x1='120' y1='123' x2='124' y2='132'/%3E%3Cline x1='134' y1='119' x2='138' y2='127'/%3E%3Cpolygon points='272,66 312,66 304,112 280,112'/%3E%3Cline x1='283' y1='66' x2='286' y2='112'/%3E%3Cline x1='292' y1='66' x2='292' y2='112'/%3E%3Cline x1='301' y1='66' x2='298' y2='112'/%3E%3Cpath d='M270 66 Q268 54 279 54 Q284 44 294 50 Q305 44 310 55 Q318 57 313 66'/%3E%3Cpath d='M102 224 L138 224 L138 238 A5 5 0 0 0 138 248 L138 264 L102 264 L102 248 A5 5 0 0 0 102 238 Z'/%3E%3Cpolygon points='120,235 123,241 129,242 124,246 125,252 120,249 115,252 116,246 111,242 117,241'/%3E%3Crect x='262' y='198' width='26' height='18' rx='3'/%3E%3Crect x='296' y='198' width='26' height='18' rx='3'/%3E%3Cpath d='M288 205 Q292 201 296 205'/%3E%3Cpath d='M262 202 L248 184'/%3E%3Cpath d='M322 202 L336 184'/%3E%3Cpolygon points='34,205 68,205 62,254 40,254'/%3E%3Crect x='30' y='199' width='42' height='6' rx='2'/%3E%3Cpolyline points='51,199 51,182 64,176'/%3E%3Crect x='176' y='182' width='54' height='32' rx='3' transform='rotate(-15 203 198)'/%3E%3Cline x1='203' y1='182' x2='203' y2='214' transform='rotate(-15 203 198)'/%3E%3Crect x='74' y='302' width='58' height='28' rx='4' transform='rotate(-22 103 316)'/%3E%3Cpolygon points='205,62 208,69 215,70 210,75 211,82 205,78 199,82 200,75 195,70 202,69'/%3E%3Cpolygon points='214,296 217,303 224,304 219,309 220,316 214,312 208,316 209,309 204,304 211,303'/%3E%3Cpolygon points='312,306 315,312 321,313 316,317 317,323 312,320 307,323 308,317 303,313 309,312'/%3E%3Ccircle cx='168' cy='46' r='3'/%3E%3Ccircle cx='242' cy='142' r='3'/%3E%3Ccircle cx='162' cy='272' r='3'/%3E%3Ccircle cx='268' cy='274' r='3'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: auto, 360px 360px;
   color: var(--text-primary);
@@ -70,14 +70,14 @@ body {
   max-width: 1520px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr) 290px;
+  grid-template-columns: 260px minmax(0, 1fr) 280px;
   gap: 1.5rem;
   align-items: start;
 }
 
 @media (max-width: 1120px) {
   .widescreen-shell {
-    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-columns: 245px minmax(0, 1fr);
   }
   .right-rail {
     grid-column: 1 / -1;
@@ -103,12 +103,12 @@ body {
   backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  padding: 1.2rem;
+  padding: 1.15rem;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
 }
 
 .rail-card h2 {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   margin-bottom: 0.65rem;
   color: #ffffff;
 }
@@ -249,7 +249,7 @@ button:hover {
   accent-color: var(--accent-gold);
 }
 
-/* Results Grid */
+/* Results Grid & Color-Matched Poster Cards */
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -273,63 +273,90 @@ button:hover {
 
 .results-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.15rem;
 }
 
 .media-card {
-  background: var(--bg-card);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1.15rem;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--card-tint) 42%, #111827) 0%, rgba(15, 20, 34, 0.96) 80%);
+  border: 1px solid color-mix(in srgb, var(--card-tint) 55%, #334155);
+  border-radius: 15px;
+  padding: 0.95rem;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.95rem;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  gap: 1rem;
+  align-items: stretch;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
 .media-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(245, 158, 11, 0.5);
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52);
 }
 
-.card-top {
+.card-poster-wrap {
+  flex-shrink: 0;
+  width: 96px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b0f19;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.card-poster {
+  width: 100%;
+  height: 100%;
+  min-height: 142px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card-title-row {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 0.65rem;
+  gap: 0.5rem;
+}
+
+.card-title-row h3 {
+  font-size: 1.08rem;
+  color: #ffffff;
+  line-height: 1.25;
 }
 
 .media-meta {
   font-size: 0.76rem;
-  color: var(--text-muted);
+  color: rgba(226, 232, 240, 0.75);
   display: block;
-  margin-bottom: 0.2rem;
-}
-
-.card-top h3 {
-  font-size: 1.1rem;
-  color: #ffffff;
+  margin-top: 0.2rem;
 }
 
 .live-tag {
-  font-size: 0.68rem;
-  background: rgba(245, 158, 11, 0.2);
+  font-size: 0.65rem;
+  background: rgba(245, 158, 11, 0.25);
   color: var(--accent-gold);
-  padding: 0.15rem 0.45rem;
-  border-radius: 6px;
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
   vertical-align: middle;
-  margin-left: 0.35rem;
 }
 
 .summary-badge {
-  font-size: 0.73rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  padding: 0.28rem 0.6rem;
-  border-radius: 8px;
+  padding: 0.24rem 0.55rem;
+  border-radius: 7px;
   white-space: nowrap;
 }
 
@@ -353,48 +380,57 @@ button:hover {
   color: var(--badge-rent-text);
 }
 
-.platform-list {
-  list-style: none;
+/* Compact Streaming Service Brand Icon Chips */
+.platform-icons-row {
   display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.platform-row {
-  background: var(--bg-row);
-  border: 1px solid transparent;
-  border-radius: 9px;
-  padding: 0.55rem 0.75rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
+  align-items: center;
 }
 
-.platform-row.owned-plan {
-  border-color: rgba(245, 158, 11, 0.55);
+.platform-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.28rem 0.52rem 0.28rem 0.32rem;
+  border-radius: 999px;
+  transition: transform 0.12s ease, border-color 0.12s ease;
 }
 
-.owned-tag {
-  display: inline-block;
-  margin-left: 0.35rem;
-  font-size: 0.7rem;
-  color: var(--badge-yours-text);
-  font-weight: 600;
+.platform-chip:hover {
+  transform: scale(1.04);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
-.platform-price {
-  text-align: right;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+.platform-chip.owned-chip {
+  border-color: rgba(245, 158, 11, 0.75);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
 }
 
-.tier-pill {
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.chip-tag {
   font-size: 0.7rem;
   font-weight: 700;
-  padding: 0.12rem 0.45rem;
+  padding: 0.1rem 0.38rem;
   border-radius: 5px;
+}
+
+.chip-check {
+  color: #fbbf24;
+  font-size: 0.75rem;
+  font-weight: 900;
 }
 
 .tier-free {
@@ -412,25 +448,19 @@ button:hover {
   color: var(--badge-rent-text);
 }
 
-.price-text {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  margin-top: 0.15rem;
-}
-
 .watchlist-btn {
   width: 100%;
-  background: var(--bg-row);
+  background: rgba(15, 23, 42, 0.75);
   color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  padding: 0.52rem;
-  border-radius: 9px;
-  font-size: 0.86rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.46rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
 }
 
 .watchlist-btn.saved {
-  background: rgba(16, 185, 129, 0.18);
-  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.5);
   color: var(--badge-free-text);
 }
 
