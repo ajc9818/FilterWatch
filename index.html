@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FilterWatch — Streaming Availability & Price Finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>FilterWatch</h1>
+    <p>Find where movies & shows are streaming, free, or available to rent/buy</p>
+  </header>
+
+  <main class="container">
+    <!-- Search & Filter Controls -->
+    <section class="search-panel">
+      <div class="search-bar-row">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search a movie or TV show (e.g., Interstellar, Breaking Bad, Dune)..."
+          autocomplete="off"
+        >
+        <button id="search-btn" type="button">Search</button>
+        <button id="clear-btn" type="button" class="secondary-btn">Reset</button>
+      </div>
+
+      <!-- Access Tier Filter -->
+      <div class="filter-group">
+        <label class="filter-label">Access Type:</label>
+        <div class="pill-group" id="access-filters">
+          <button type="button" class="filter-pill active" data-tier="all">All Options</button>
+          <button type="button" class="filter-pill" data-tier="free">Free (Ad-Supported)</button>
+          <button type="button" class="filter-pill" data-tier="sub">Included with Subscription</button>
+          <button type="button" class="filter-pill" data-tier="rent">Rent / Buy</button>
+        </div>
+      </div>
+
+      <!-- Media Type Filter -->
+      <div class="filter-group">
+        <label class="filter-label">Media Type:</label>
+        <div class="pill-group" id="type-filters">
+          <button type="button" class="type-pill active" data-type="all">All</button>
+          <button type="button" class="type-pill" data-type="Movie">Movies</button>
+          <button type="button" class="type-pill" data-type="TV Show">TV Shows</button>
+        </div>
+      </div>
+
+      <!-- My Subscriptions Matcher -->
+      <div class="filter-group">
+        <label class="filter-label">My Active Subscriptions (Highlights what you already pay for):</label>
+        <div class="subs-grid" id="my-subscriptions">
+          <label><input type="checkbox" value="Netflix" checked> Netflix</label>
+          <label><input type="checkbox" value="Hulu" checked> Hulu</label>
+          <label><input type="checkbox" value="Max"> Max</label>
+          <label><input type="checkbox" value="Disney+"> Disney+</label>
+          <label><input type="checkbox" value="Prime Video" checked> Prime Video</label>
+          <label><input type="checkbox" value="Peacock"> Peacock</label>
+          <label><input type="checkbox" value="Apple TV+"> Apple TV+</label>
+          <label><input type="checkbox" value="Crunchyroll"> Crunchyroll</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Grid: Results + Watchlist -->
+    <div class="content-layout">
+      <section class="results-section">
+        <div class="section-header">
+          <h2>Streaming Results</h2>
+          <span id="results-count">0 titles found</span>
+        </div>
+        <div id="results-container" class="results-grid">
+          <!-- Search results render here -->
+        </div>
+      </section>
+
+      <aside class="watchlist-section">
+        <div class="section-header">
+          <h2>My Watchlist</h2>
+          <span id="watchlist-count">0 saved</span>
+        </div>
+        <ul id="watchlist-container" class="watchlist-list">
+          <li class="empty-note">No titles saved yet. Click "+ Watchlist" on any result.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
