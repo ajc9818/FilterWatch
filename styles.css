@@ -1,20 +1,21 @@
-/* FilterWatch Presentation Layer: Widescreen 3-Column Cinema UI */
+/* FilterWatch Presentation Layer: Cinema Doodle Backdrop & Marquee Theme */
 :root {
-  --bg-main: #0b0f19;
-  --bg-card: #131a2a;
-  --bg-row: #1b2438;
-  --border-subtle: #27334d;
+  --bg-main: #182032;
+  --bg-card: rgba(20, 26, 42, 0.94);
+  --bg-row: #202940;
+  --border-subtle: #334060;
   --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent-primary: #38bdf8;
-  --badge-free-bg: rgba(16, 185, 129, 0.16);
+  --text-muted: #a3b1cc;
+  --accent-gold: #f59e0b;
+  --accent-crimson: #e11d48;
+  --badge-free-bg: rgba(16, 185, 129, 0.18);
   --badge-free-text: #34d399;
-  --badge-yours-bg: rgba(56, 189, 248, 0.18);
-  --badge-yours-text: #38bdf8;
-  --badge-sub-bg: rgba(168, 85, 247, 0.18);
+  --badge-yours-bg: rgba(245, 158, 11, 0.2);
+  --badge-yours-text: #fbbf24;
+  --badge-sub-bg: rgba(168, 85, 247, 0.2);
   --badge-sub-text: #c084fc;
-  --badge-rent-bg: rgba(245, 158, 11, 0.18);
-  --badge-rent-text: #fbbf24;
+  --badge-rent-bg: rgba(225, 29, 72, 0.2);
+  --badge-rent-text: #fb7185;
 }
 
 * {
@@ -25,7 +26,12 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(circle at top, #162038 0%, var(--bg-main) 65%);
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(circle at top center, rgba(225, 29, 72, 0.14), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%235b9bd5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.28'%3E%3C!-- Film Reel --%3E%3Ccircle cx='58' cy='58' r='26'/%3E%3Ccircle cx='58' cy='58' r='6'/%3E%3Ccircle cx='58' cy='42' r='4'/%3E%3Ccircle cx='58' cy='74' r='4'/%3E%3Ccircle cx='42' cy='58' r='4'/%3E%3Ccircle cx='74' cy='58' r='4'/%3E%3Cpath d='M80 72 Q115 88 138 74'/%3E%3Cpath d='M74 82 Q112 98 135 84'/%3E%3C!-- Clapperboard --%3E%3Crect x='92' y='132' width='52' height='36' rx='4'/%3E%3Cpath d='M92 132 L142 116 L146 126 L94 140 Z'/%3E%3Cline x1='104' y1='128' x2='108' y2='137'/%3E%3Cline x1='120' y1='123' x2='124' y2='132'/%3E%3Cline x1='134' y1='119' x2='138' y2='127'/%3E%3C!-- Popcorn Bucket --%3E%3Cpolygon points='272,66 312,66 304,112 280,112'/%3E%3Cline x1='283' y1='66' x2='286' y2='112'/%3E%3Cline x1='292' y1='66' x2='292' y2='112'/%3E%3Cline x1='301' y1='66' x2='298' y2='112'/%3E%3Cpath d='M270 66 Q268 54 279 54 Q284 44 294 50 Q305 44 310 55 Q318 57 313 66'/%3E%3C!-- Movie Ticket --%3E%3Cpath d='M102 224 L138 224 L138 238 A5 5 0 0 0 138 248 L138 264 L102 264 L102 248 A5 5 0 0 0 102 238 Z'/%3E%3Cpolygon points='120,235 123,241 129,242 124,246 125,252 120,249 115,252 116,246 111,242 117,241'/%3E%3C!-- 3D Glasses --%3E%3Crect x='262' y='198' width='26' height='18' rx='3'/%3E%3Crect x='296' y='198' width='26' height='18' rx='3'/%3E%3Cpath d='M288 205 Q292 201 296 205'/%3E%3Cpath d='M262 202 L248 184'/%3E%3Cpath d='M322 202 L336 184'/%3E%3C!-- Soda Cup --%3E%3Cpolygon points='34,205 68,205 62,254 40,254'/%3E%3Crect x='30' y='199' width='42' height='6' rx='2'/%3E%3Cpolyline points='51,199 51,182 64,176'/%3E%3C!-- Film Strip --%3E%3Crect x='176' y='182' width='54' height='32' rx='3' transform='rotate(-15 203 198)'/%3E%3Cline x1='203' y1='182' x2='203' y2='214' transform='rotate(-15 203 198)'/%3E%3C!-- Second Ticket & Stars --%3E%3Crect x='74' y='302' width='58' height='28' rx='4' transform='rotate(-22 103 316)'/%3E%3Cpolygon points='205,62 208,69 215,70 210,75 211,82 205,78 199,82 200,75 195,70 202,69'/%3E%3Cpolygon points='214,296 217,303 224,304 219,309 220,316 214,312 208,316 209,309 204,304 211,303'/%3E%3Cpolygon points='312,306 315,312 321,313 316,317 317,323 312,320 307,323 308,317 303,313 309,312'/%3E%3Ccircle cx='168' cy='46' r='3'/%3E%3Ccircle cx='242' cy='142' r='3'/%3E%3Ccircle cx='162' cy='272' r='3'/%3E%3Ccircle cx='268' cy='274' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: auto, 360px 360px;
   color: var(--text-primary);
   min-height: 100vh;
   padding: 1.75rem 2rem 4rem;
@@ -34,21 +40,28 @@ body {
 
 .app-header {
   text-align: center;
-  max-width: 900px;
+  max-width: 780px;
   margin: 0 auto 1.75rem;
+  background: rgba(17, 22, 37, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 16px;
+  padding: 1.15rem 1.75rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 .app-header h1 {
-  font-size: 2.4rem;
+  font-size: 2.5rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #ffffff;
-  text-shadow: 0 2px 14px rgba(56, 189, 248, 0.35);
+  background: linear-gradient(90deg, #ffffff 0%, #fde68a 55%, #fb7185 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .app-header p {
   color: var(--text-muted);
-  margin-top: 0.3rem;
+  margin-top: 0.25rem;
   font-size: 1rem;
 }
 
@@ -87,10 +100,11 @@ body {
 
 .rail-card {
   background: var(--bg-card);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 1.2rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
 }
 
 .rail-card h2 {
@@ -112,11 +126,12 @@ body {
 
 .search-panel {
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 158, 11, 0.35);
   border-radius: 14px;
   padding: 1rem 1.2rem;
   margin-bottom: 1.25rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
 }
 
 .search-bar-row {
@@ -136,7 +151,7 @@ body {
 
 #search-input:focus {
   outline: none;
-  border-color: var(--accent-primary);
+  border-color: var(--accent-gold);
 }
 
 button {
@@ -153,9 +168,9 @@ button:hover {
 }
 
 #search-btn {
-  background: var(--accent-primary);
-  color: #08101e;
-  padding: 0 1.3rem;
+  background: linear-gradient(135deg, #f59e0b 0%, #e11d48 100%);
+  color: #ffffff;
+  padding: 0 1.35rem;
 }
 
 .secondary-btn {
@@ -206,9 +221,10 @@ button:hover {
 
 .filter-pill.active,
 .type-pill.active {
-  background: var(--accent-primary);
-  color: #08101e;
-  border-color: var(--accent-primary);
+  background: var(--accent-gold);
+  color: #111827;
+  border-color: var(--accent-gold);
+  font-weight: 700;
 }
 
 .vertical-subs {
@@ -229,16 +245,24 @@ button:hover {
   cursor: pointer;
 }
 
+.vertical-subs input[type="checkbox"] {
+  accent-color: var(--accent-gold);
+}
+
 /* Results Grid */
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.9rem;
+  background: rgba(17, 22, 37, 0.82);
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
 }
 
 .section-header h2 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   margin-bottom: 0;
 }
 
@@ -255,6 +279,7 @@ button:hover {
 
 .media-card {
   background: var(--bg-card);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 1.15rem;
@@ -262,6 +287,13 @@ button:hover {
   flex-direction: column;
   justify-content: space-between;
   gap: 0.95rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.media-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 158, 11, 0.5);
 }
 
 .card-top {
@@ -285,8 +317,8 @@ button:hover {
 
 .live-tag {
   font-size: 0.68rem;
-  background: rgba(56, 189, 248, 0.2);
-  color: var(--accent-primary);
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--accent-gold);
   padding: 0.15rem 0.45rem;
   border-radius: 6px;
   vertical-align: middle;
@@ -340,7 +372,7 @@ button:hover {
 }
 
 .platform-row.owned-plan {
-  border-color: rgba(56, 189, 248, 0.45);
+  border-color: rgba(245, 158, 11, 0.55);
 }
 
 .owned-tag {
