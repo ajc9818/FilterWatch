@@ -420,7 +420,7 @@ function renderResults(items) {
               : opt.price;
 
           return `
-            <div class="platform-chip ${isOwned ? "owned-chip" : ""}" title="${opt.platform} — ${opt.label} (${opt.price})">
+            <div class="platform-chip ${isOwned ? "owned-chip" : ""}" data-tooltip="${opt.platform} • ${opt.label} (${opt.price})" aria-label="${opt.platform} — ${opt.label} (${opt.price})">
               ${getBrandBadge(opt.platform)}
               <span class="chip-tag tier-${opt.tier}">${priceLabel}</span>
               ${isOwned ? '<span class="chip-check">✓</span>' : ""}
