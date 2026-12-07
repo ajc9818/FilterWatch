@@ -1,4 +1,4 @@
-// FilterWatch Processing Layer: Posters, Color-Matched Cards & Brand Icon Badges
+// FilterWatch Processing Layer: Full Global Live Search (Movies + TV) + Studio Streaming Mapper
 
 const state = {
   query: "",
@@ -7,6 +7,9 @@ const state = {
   activeSubs: new Set(["Netflix", "Hulu", "Prime Video"]),
   watchlist: JSON.parse(localStorage.getItem("filterwatch_list") || "[]")
 };
+
+let debounceTimer = null;
+let latestSearchId = 0;
 
 // Brand Icon Dictionary (Monogram / Logo Badges for Streaming Services)
 const PLATFORM_ICONS = {
@@ -32,7 +35,10 @@ function getBrandBadge(platformName) {
   return `<span class="brand-icon" style="background:#334155;color:#f8fafc;font-size:0.72rem;font-weight:800;" title="${platformName}">${initials}</span>`;
 }
 
-// Generate an illustrated SVG fallback poster if an external image fails to load
+function normalizeText(str) {
+  return (str || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, " ").trim();
+}
+
 function getFallbackPosterDataUri(title, color) {
   const safeTitle = title.replace(/&/g, "and").slice(0, 22);
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='240' viewBox='0 0 160 240'>
@@ -43,6 +49,65 @@ function getFallbackPosterDataUri(title, color) {
     <text x='80' y='155' fill='#ffffff' font-family='sans-serif' font-size='13' font-weight='bold' text-anchor='middle'>${safeTitle}</text>
   </svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+// Infer subscription streaming home from studio/distributor/copyright metadata
+function inferStreamingPlatforms(movieMeta, rentPrice) {
+  const blob = `${movieMeta.artistName || ""} ${movieMeta.collectionName || ""} ${movieMeta.longDescription || ""} ${movieMeta.trackName || ""}`.toLowerCase();
+  const options = [];
+
+  if (
+    blob.includes("disney") ||
+    blob.includes("pixar") ||
+    blob.includes("marvel") ||
+    blob.includes("lucasfilm") ||
+    blob.includes("star wars") ||
+    blob.includes("20th century") ||
+    blob.includes("toy story") ||
+    blob.includes("finding nemo") ||
+    blob.includes("incredibles") ||
+    blob.includes("cars") ||
+    blob.includes("monsters, inc") ||
+    blob.includes("ratatouille") ||
+    blob.includes("wall-e") ||
+    blob.includes("coco") ||
+    blob.includes("inside out")
+  ) {
+    options.push({ platform: "Disney+", tier: "sub", label: "Included with Subscription", price: "$0.00" });
+  } else if (
+    blob.includes("warner bros") ||
+    blob.includes("dc comics") ||
+    blob.includes("new line") ||
+    blob.includes("hbo") ||
+    blob.includes("harry potter")
+  ) {
+    options.push({ platform: "Max", tier: "sub", label: "Included with Subscription", price: "$0.00" });
+  } else if (
+    blob.includes("universal") ||
+    blob.includes("dreamworks") ||
+    blob.includes("illumination") ||
+    blob.includes("focus features")
+  ) {
+    options.push({ platform: "Peacock", tier: "sub", label: "Included with Subscription", price: "$0.00" });
+  } else if (
+    blob.includes("paramount") ||
+    blob.includes("miramax") ||
+    blob.includes("nickelodeon")
+  ) {
+    options.push({ platform: "Paramount+", tier: "sub", label: "Included with Subscription", price: "$0.00" });
+  } else if (blob.includes("sony") || blob.includes("columbia")) {
+    options.push({ platform: "Netflix", tier: "sub", label: "Included with Subscription", price: "$0.00" });
+  } else if (blob.includes("lionsgate") || blob.includes("mgm")) {
+    options.push({ platform: "Tubi", tier: "free", label: "Free with Ads", price: "Free" });
+    options.push({ platform: "Prime Video", tier: "sub", label: "Included with Subscription", price: "$0.00" });
+  }
+
+  options.push({ platform: "Apple TV+", tier: "rent", label: "Rent / Buy", price: rentPrice });
+  if (!options.some((o) => o.platform === "Prime Video")) {
+    options.push({ platform: "Prime Video", tier: "rent", label: "Rent / Buy", price: rentPrice });
+  }
+
+  return options;
 }
 
 // DOM References
@@ -83,7 +148,7 @@ function getBestAccessSummary(sortedOptions) {
   return { text: rentOpt ? `${rentOpt.price} Rent` : "Rent / Buy", badgeClass: "badge-rent" };
 }
 
-function renderResults(items, isLiveFallback = false) {
+function renderResults(items) {
   resultsCount.textContent = `${items.length} title${items.length === 1 ? "" : "s"} found`;
 
   if (items.length === 0) {
@@ -138,7 +203,7 @@ function renderResults(items, isLiveFallback = false) {
           <div class="card-body">
             <div class="card-header-block">
               <div class="card-title-row">
-                <h3>${item.title} ${isLiveFallback ? '<span class="live-tag">Live</span>' : ""}</h3>
+                <h3>${item.title}</h3>
                 <span class="summary-badge ${summary.badgeClass}">${summary.text}</span>
               </div>
               <span class="media-meta">${item.type} • ${item.year} • ${item.genre}</span>
@@ -164,71 +229,121 @@ function renderResults(items, isLiveFallback = false) {
     .join("");
 }
 
-// Live fallback search using keyless TVmaze API (includes real show posters)
-async function fetchLiveFallback(query) {
-  try {
-    const res = await fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`);
-    const data = await res.json();
-    if (!Array.isArray(data) || data.length === 0) {
-      renderResults([]);
-      return;
+// Fetch from both iTunes Movies API (US Store, 25 results) and TVmaze API (15 results)
+async function fetchGlobalCatalog(rawQuery, localMatches, searchId) {
+  resultsCount.textContent = "Searching streaming catalogs...";
+
+  const moviePromise =
+    state.mediaType === "TV Show"
+      ? Promise.resolve([])
+      : fetch(
+          `https://itunes.apple.com/search?term=${encodeURIComponent(rawQuery)}&country=US&media=movie&entity=movie&limit=25`
+        )
+          .then((r) => r.json())
+          .then((data) =>
+            (data.results || []).map((m, idx) => {
+              const rentPrice = m.trackRentalPrice
+                ? `$${m.trackRentalPrice.toFixed(2)}`
+                : m.trackPrice
+                ? `$${m.trackPrice.toFixed(2)}`
+                : "$3.99";
+              const hiResPoster = m.artworkUrl100
+                ? m.artworkUrl100.replace("100x100bb", "300x450bb")
+                : "";
+              const palette = ["#1e3a8a", "#7f1d1d", "#0f766e", "#6b21a8", "#9a3412", "#0369a1"];
+
+              return {
+                id: 8000 + idx,
+                title: m.trackName,
+                year: m.releaseDate ? m.releaseDate.slice(0, 4) : "Movie",
+                type: "Movie",
+                genre: m.primaryGenreName || "Feature Film",
+                themeColor: palette[idx % palette.length],
+                poster: hiResPoster,
+                availability: inferStreamingPlatforms(m, rentPrice)
+              };
+            })
+          )
+          .catch(() => []);
+
+  const tvPromise =
+    state.mediaType === "Movie"
+      ? Promise.resolve([])
+      : fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(rawQuery)}`)
+          .then((r) => r.json())
+          .then((data) =>
+            (Array.isArray(data) ? data.slice(0, 15) : []).map((entry, idx) => {
+              const show = entry.show;
+              const networkName =
+                (show.webChannel && show.webChannel.name) ||
+                (show.network && show.network.name) ||
+                "Prime Video";
+              const isFreeNetwork = ["Tubi", "Pluto TV", "The CW", "PBS"].includes(networkName);
+
+              return {
+                id: 9000 + idx,
+                title: show.name,
+                year: show.premiered ? show.premiered.slice(0, 4) : "Series",
+                type: "TV Show",
+                genre: show.genres && show.genres.length ? show.genres.join(" / ") : "TV Series",
+                themeColor: "#312e81",
+                poster: show.image ? show.image.medium : "",
+                availability: [
+                  {
+                    platform: networkName,
+                    tier: isFreeNetwork ? "free" : "sub",
+                    label: isFreeNetwork ? "Free with Ads" : "Subscription",
+                    price: isFreeNetwork ? "Free" : "$0.00"
+                  },
+                  {
+                    platform: "Prime Video",
+                    tier: "rent",
+                    label: "Buy",
+                    price: "$2.99/ep"
+                  }
+                ]
+              };
+            })
+          )
+          .catch(() => []);
+
+  const [movies, shows] = await Promise.all([moviePromise, tvPromise]);
+  if (searchId !== latestSearchId) return;
+
+  // Merge local matches + live movies + live shows, avoiding duplicate titles
+  const seenKeys = new Set(localMatches.map((item) => `${normalizeText(item.title)}_${item.type}`));
+  const merged = [...localMatches];
+
+  for (const candidate of [...movies, ...shows]) {
+    const key = `${normalizeText(candidate.title)}_${candidate.type}`;
+    if (!seenKeys.has(key)) {
+      seenKeys.add(key);
+      merged.push(candidate);
     }
-
-    const mapped = data.slice(0, 6).map((entry, idx) => {
-      const show = entry.show;
-      const networkName =
-        (show.webChannel && show.webChannel.name) ||
-        (show.network && show.network.name) ||
-        "Prime Video";
-      const isFreeNetwork = ["Tubi", "Pluto TV", "The CW", "PBS"].includes(networkName);
-
-      return {
-        id: 9000 + idx,
-        title: show.name,
-        year: show.premiered ? show.premiered.slice(0, 4) : "N/A",
-        type: "TV Show",
-        genre: show.genres && show.genres.length ? show.genres.join(" / ") : "Series",
-        themeColor: "#312e81",
-        poster: show.image ? show.image.medium : "",
-        availability: [
-          {
-            platform: networkName,
-            tier: isFreeNetwork ? "free" : "sub",
-            label: isFreeNetwork ? "Free with Ads" : "Included with Subscription",
-            price: isFreeNetwork ? "Free" : "$0.00"
-          },
-          {
-            platform: "Prime Video",
-            tier: "rent",
-            label: "Rent / Buy",
-            price: "$2.99"
-          }
-        ]
-      };
-    });
-
-    const filteredLive = mapped.filter((item) => {
-      const matchesType = state.mediaType === "all" || item.type === state.mediaType;
-      const matchesTier =
-        state.tier === "all" || item.availability.some((opt) => opt.tier === state.tier);
-      return matchesType && matchesTier;
-    });
-
-    renderResults(filteredLive, true);
-  } catch (err) {
-    renderResults([]);
   }
+
+  const finalFiltered = merged.filter((item) => {
+    const matchesType = state.mediaType === "all" || item.type === state.mediaType;
+    const matchesTier =
+      state.tier === "all" || item.availability.some((opt) => opt.tier === state.tier);
+    return matchesType && matchesTier;
+  });
+
+  renderResults(finalFiltered);
 }
 
 function updateView() {
-  const q = state.query.trim().toLowerCase();
+  const rawQuery = state.query.trim();
+  const normQuery = normalizeText(rawQuery);
+  latestSearchId++;
+  const currentSearchId = latestSearchId;
 
-  const matches = STREAMING_CATALOG.filter((item) => {
+  const localMatches = STREAMING_CATALOG.filter((item) => {
     const matchesQuery =
-      !q ||
-      item.title.toLowerCase().includes(q) ||
-      item.genre.toLowerCase().includes(q) ||
-      item.availability.some((a) => a.platform.toLowerCase().includes(q));
+      !normQuery ||
+      normalizeText(item.title).includes(normQuery) ||
+      normalizeText(item.genre).includes(normQuery) ||
+      item.availability.some((a) => normalizeText(a.platform).includes(normQuery));
 
     const matchesType = state.mediaType === "all" || item.type === state.mediaType;
     const matchesTier =
@@ -237,11 +352,20 @@ function updateView() {
     return matchesQuery && matchesType && matchesTier;
   });
 
-  if (matches.length === 0 && q.length >= 2 && state.mediaType !== "Movie") {
-    fetchLiveFallback(q);
-  } else {
-    renderResults(matches, false);
+  if (normQuery.length < 2) {
+    renderResults(localMatches);
+    return;
   }
+
+  // Render instant local hits immediately, then expand with full live catalog
+  if (localMatches.length > 0) {
+    renderResults(localMatches);
+  }
+
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(() => {
+    fetchGlobalCatalog(rawQuery, localMatches, currentSearchId);
+  }, 200);
 }
 
 function toggleWatchlist(title, bestOffer) {
