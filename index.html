@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FilterWatch — Streaming Availability & Price Finder</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <header class="app-header">
     <h1>FilterWatch</h1>
-    <p>Find where movies & shows are streaming, free, or available to rent/buy</p>
+    <p>Find where movies & shows are streaming, free, included, add-on, or rent/buy</p>
   </header>
 
   <main class="widescreen-shell">
@@ -23,7 +23,8 @@
           <div class="pill-group vertical-pills" id="access-filters">
             <button type="button" class="filter-pill active" data-tier="all">All Options</button>
             <button type="button" class="filter-pill" data-tier="free">Free (Ad-Supported)</button>
-            <button type="button" class="filter-pill" data-tier="sub">Included w/ Subscription</button>
+            <button type="button" class="filter-pill" data-tier="sub">Included w/ Base Plan</button>
+            <button type="button" class="filter-pill" data-tier="addon">Requires Add-On</button>
             <button type="button" class="filter-pill" data-tier="rent">Rent / Buy</button>
           </div>
         </div>
@@ -40,11 +41,11 @@
 
       <div class="rail-card">
         <h2>My Subscriptions</h2>
-        <p class="rail-hint">Checked plans highlight in gold</p>
+        <p class="rail-hint">Checked base plans highlight in gold</p>
         <div class="subs-grid vertical-subs" id="my-subscriptions">
           <label><input type="checkbox" value="Netflix" checked> Netflix</label>
           <label><input type="checkbox" value="Hulu" checked> Hulu</label>
-          <label><input type="checkbox" value="Max"> Max</label>
+          <label><input type="checkbox" value="HBO Max"> HBO Max</label>
           <label><input type="checkbox" value="Disney+"> Disney+</label>
           <label><input type="checkbox" value="Prime Video" checked> Prime Video</label>
           <label><input type="checkbox" value="Peacock"> Peacock</label>
@@ -63,10 +64,9 @@
             <input
               type="text"
               id="search-input"
-              placeholder="Ask AI or search any movie, Pixar classic, show, or mood (e.g., 'Pixar', 'Spider-Man', 'Free Sci-Fi')..."
+              placeholder="Ask AI or search any movie, show, or mood (e.g., 'Big Bang Theory', 'Pixar', 'Spider-Man')..."
               autocomplete="off"
             >
-            <!-- AI Instant Top Matches Dropdown -->
             <div id="ai-suggestions-dropdown" class="ai-dropdown hidden">
               <div class="ai-dropdown-header">
                 <span>✨ AI Top Matches</span>
@@ -85,12 +85,10 @@
         <span id="results-count">0 titles found</span>
       </div>
 
-      <div id="results-container" class="results-grid">
-        <!-- Search results render here -->
-      </div>
+      <div id="results-container" class="results-grid"></div>
     </section>
 
-    <!-- Right Sidebar: Watchlist & Quick Stats -->
+    <!-- Right Sidebar: Watchlist & Access Key -->
     <aside class="sidebar-panel right-rail">
       <div class="rail-card">
         <div class="section-header">
@@ -106,14 +104,15 @@
         <h2>Access Key</h2>
         <ul class="legend-list">
           <li><span class="tier-pill tier-free">FREE</span> Ad-supported (Tubi, Pluto)</li>
-          <li><span class="tier-pill tier-sub">SUB</span> Included w/ monthly plan</li>
+          <li><span class="tier-pill tier-sub">SUB</span> Included w/ base plan</li>
+          <li><span class="tier-pill tier-addon">ADD-ON</span> Requires channel add-on</li>
           <li><span class="tier-pill tier-rent">RENT/BUY</span> Digital rental or purchase</li>
         </ul>
       </div>
     </aside>
   </main>
 
-  <script src="catalog.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="catalog.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

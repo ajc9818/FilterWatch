@@ -16,7 +16,7 @@ let latestSearchId = 0;
 const PLATFORM_ICONS = {
   "Netflix": { abbr: "N", bg: "#e50914", fg: "#ffffff", style: "font-weight:900;font-size:1.05rem;" },
   "Hulu": { abbr: "hulu", bg: "#1ce783", fg: "#04130b", style: "font-weight:900;font-size:0.72rem;letter-spacing:-0.03em;" },
-  "Max": { abbr: "max", bg: "#002be7", fg: "#ffffff", style: "font-weight:800;font-size:0.74rem;" },
+  "HBO Max": { abbr: "HBO", bg: "#18181b", fg: "#ffffff", style: "font-weight:900;font-size:0.74rem;border:1px solid #a855f7;" },
   "Disney+": { abbr: "D+", bg: "#113ccf", fg: "#ffffff", style: "font-weight:800;font-size:0.85rem;" },
   "Prime Video": { abbr: "prime", bg: "#00a8e1", fg: "#ffffff", style: "font-weight:800;font-size:0.68rem;" },
   "Peacock": { abbr: "P", bg: "#000000", fg: "#facc15", style: "font-weight:900;font-size:1rem;border:1px solid #facc15;" },
@@ -254,7 +254,7 @@ function inferStreamingPlatforms(metaBlob, rentPrice = "$3.99") {
     blob.includes("young sheldon") ||
     blob.includes("big bang theory")
   ) {
-    options.push({ platform: "Max", tier: "sub", label: "Included with Subscription", price: "$0.00" });
+    options.push({ platform: "HBO Max", tier: "sub", label: "Included with Subscription", price: "$0.00" });
   } else if (
     blob.includes("universal") ||
     blob.includes("dreamworks") ||
@@ -309,7 +309,8 @@ function rankAvailability(item) {
       if (opt.tier === "free") return 1;
       if (opt.tier === "sub" && state.activeSubs.has(opt.platform)) return 2;
       if (opt.tier === "sub") return 3;
-      return 4;
+      if (opt.tier === "addon") return 4;
+      return 5;
     };
     return score(a) - score(b);
   });
@@ -324,6 +325,9 @@ function getBestAccessSummary(sortedOptions) {
 
   const anySubOpt = sortedOptions.find((o) => o.tier === "sub");
   if (anySubOpt) return { text: `${anySubOpt.platform} Sub`, badgeClass: "badge-sub" };
+
+  const addonOpt = sortedOptions.find((o) => o.tier === "addon");
+  if (addonOpt) return { text: `${addonOpt.platform} Add-On`, badgeClass: "badge-addon" };
 
   const rentOpt = sortedOptions[0];
   return { text: rentOpt ? `${rentOpt.price} Rent` : "Rent / Buy", badgeClass: "badge-rent" };
@@ -407,7 +411,13 @@ function renderResults(items) {
         .map((opt) => {
           const isOwned = opt.tier === "sub" && state.activeSubs.has(opt.platform);
           const priceLabel =
-            opt.tier === "free" ? "FREE" : opt.tier === "sub" ? "SUB" : opt.price;
+            opt.tier === "free"
+              ? "FREE"
+              : opt.tier === "sub"
+              ? "SUB"
+              : opt.tier === "addon"
+              ? "ADD-ON"
+              : opt.price;
 
           return `
             <div class="platform-chip ${isOwned ? "owned-chip" : ""}" title="${opt.platform} — ${opt.label} (${opt.price})">
@@ -534,8 +544,14 @@ async function fetchGlobalCatalog(rawQuery, localMatches, searchId, showDropdown
                 ];
 
                 if (normalizeText(show.name).includes("young sheldon")) {
-                  showOptions.unshift({ platform: "Max", tier: "sub", label: "Included with Subscription", price: "$0.00" });
-                  showOptions.push({ platform: "Netflix", tier: "sub", label: "Included with Subscription", price: "$0.00" });
+                  showOptions.unshift({ platform: "HBO Max", tier: "sub", label: "Base Sub", price: "$0.00" });
+                  showOptions.push({ platform: "Netflix", tier: "sub", label: "Base Sub", price: "$0.00" });
+                }
+                if (normalizeText(show.name).includes("big bang theory")) {
+                  showOptions.splice(0, showOptions.length,
+                    { platform: "HBO Max", tier: "sub", label: "Base Sub", price: "$0.00" },
+                    { platform: "Hulu", tier: "addon", label: "Requires HBO Max Add-On", price: "+$10.99/mo" }
+                  );
                 }
 
                 showOptions.push({

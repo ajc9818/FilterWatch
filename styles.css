@@ -631,3 +631,11 @@ button:hover {
   color: var(--text-muted);
   margin-top: 0.1rem;
 }
+
+/* Add-On Subscription Tier Styling */
+.badge-addon,
+.tier-addon {
+  background: rgba(249, 115, 22, 0.22);
+  color: #fdba74;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+}
