@@ -766,3 +766,29 @@ subCheckboxes.forEach((cb) => {
 renderWatchlist();
 updateView(false);
 hydrateCatalogPosters();
+
+// Mouse-Tracking Parallax Effect for Cinema Doodle Background
+(function initBackgroundParallax() {
+  let targetX = 0;
+  let targetY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  const maxShift = 48; // Pixels of smooth directional drift
+
+  window.addEventListener("mousemove", (e) => {
+    const normX = (e.clientX / window.innerWidth) - 0.5;
+    const normY = (e.clientY / window.innerHeight) - 0.5;
+    targetX = normX * maxShift * 2;
+    targetY = normY * maxShift * 2;
+  }, { passive: true });
+
+  function animateParallax() {
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+    document.body.style.setProperty("--bg-x", `${currentX.toFixed(1)}px`);
+    document.body.style.setProperty("--bg-y", `${currentY.toFixed(1)}px`);
+    requestAnimationFrame(animateParallax);
+  }
+
+  requestAnimationFrame(animateParallax);
+})();
