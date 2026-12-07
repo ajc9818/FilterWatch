@@ -179,7 +179,7 @@ async function fetchOfficialPosterForItem(item) {
         results[0];
 
       if (bestMovie && bestMovie.artworkUrl100) {
-        const posterUrl = bestMovie.artworkUrl100.replace("100x100bb", "600x600bb");
+        const posterUrl = bestMovie.artworkUrl100.replace("100x100bb", "300x300bb");
         item.poster = posterUrl;
         state.posterCache[cacheKey] = posterUrl;
       }
@@ -351,7 +351,7 @@ function renderAiDropdown(rankedItems, rawQuery) {
 
       return `
         <li class="ai-suggestion-item" data-title="${item.title.replace(/"/g, "&quot;")}">
-          <img src="${posterSrc}" alt="" class="ai-mini-poster" onerror="this.onerror=null;this.src='${fallbackUri}';">
+          <img src="${posterSrc}" alt="" class="ai-mini-poster" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackUri}';">
           <div class="ai-suggestion-info">
             <div class="ai-suggestion-title">
               <strong>${item.title}</strong>
@@ -425,7 +425,7 @@ function renderResults(items) {
             <img
               src="${posterSrc}"
               alt="${item.title}"
-              class="card-poster"
+              class="card-poster" referrerpolicy="no-referrer"
               loading="lazy"
               onerror="this.onerror=null;this.src='${fallbackUri}';"
             >
@@ -486,7 +486,7 @@ async function fetchGlobalCatalog(rawQuery, localMatches, searchId, showDropdown
                 ? `$${m.trackPrice.toFixed(2)}`
                 : "$3.99";
               const hiResPoster = m.artworkUrl100
-                ? m.artworkUrl100.replace("100x100bb", "600x600bb")
+                ? m.artworkUrl100.replace("100x100bb", "300x300bb")
                 : "";
               const palette = ["#1e3a8a", "#7f1d1d", "#0f766e", "#6b21a8", "#9a3412", "#0369a1"];
               const metaBlob = `${m.artistName || ""} ${m.collectionName || ""} ${m.longDescription || ""} ${m.trackName || ""} ${rawQuery}`;

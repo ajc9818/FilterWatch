@@ -1,4 +1,4 @@
-// FilterWatch Data Layer: Curated Catalog (Official Covers Hydrated Automatically at Runtime)
+// FilterWatch Data Layer: Curated Catalog with Verified Permanent Poster URLs
 const STREAMING_CATALOG = [
   {
     id: 1,
@@ -7,7 +7,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Sci-Fi / Drama",
     themeColor: "#1e3a8a",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg",
     availability: [
       { platform: "Paramount+", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Prime Video", tier: "rent", label: "Rent", price: "$3.99" },
@@ -21,7 +21,7 @@ const STREAMING_CATALOG = [
     type: "TV Show",
     genre: "Crime / Drama",
     themeColor: "#14532d",
-    poster: "",
+    poster: "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg",
     availability: [
       { platform: "Netflix", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Prime Video", tier: "rent", label: "Buy", price: "$14.99" }
@@ -34,7 +34,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Action / Crime",
     themeColor: "#1e293b",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/1/1c/The_Dark_Knight_%282008_film%29.jpg",
     availability: [
       { platform: "Max", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Prime Video", tier: "rent", label: "Rent", price: "$3.99" }
@@ -47,7 +47,7 @@ const STREAMING_CATALOG = [
     type: "TV Show",
     genre: "Drama / Comedy",
     themeColor: "#1d4ed8",
-    poster: "",
+    poster: "https://static.tvmaze.com/uploads/images/medium_portrait/520/1301980.jpg",
     availability: [
       { platform: "Hulu", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Disney+", tier: "sub", label: "Bundle", price: "$0.00" }
@@ -60,7 +60,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Sci-Fi / Adventure",
     themeColor: "#9a3412",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/5/52/Dune_Part_Two_poster.jpeg",
     availability: [
       { platform: "Max", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Prime Video", tier: "rent", label: "Rent", price: "$5.99" },
@@ -74,7 +74,7 @@ const STREAMING_CATALOG = [
     type: "TV Show",
     genre: "Comedy",
     themeColor: "#0369a1",
-    poster: "",
+    poster: "https://static.tvmaze.com/uploads/images/medium_portrait/481/1204342.jpg",
     availability: [
       { platform: "Peacock", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Prime Video", tier: "rent", label: "Buy", price: "$1.99/ep" }
@@ -87,7 +87,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Action / Thriller",
     themeColor: "#6b21a8",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/9/98/John_Wick_TeaserPoster.jpg",
     availability: [
       { platform: "Tubi", tier: "free", label: "FREE", price: "Free" },
       { platform: "Peacock", tier: "sub", label: "Sub", price: "$0.00" },
@@ -101,7 +101,7 @@ const STREAMING_CATALOG = [
     type: "TV Show",
     genre: "Anime / Action",
     themeColor: "#7f1d1d",
-    poster: "",
+    poster: "https://static.tvmaze.com/uploads/images/medium_portrait/484/1211329.jpg",
     availability: [
       { platform: "Crunchyroll", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Hulu", tier: "sub", label: "Sub", price: "$0.00" }
@@ -114,7 +114,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Animation / Action",
     themeColor: "#be123c",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/b/b4/Spider-Man-_Across_the_Spider-Verse_poster.jpg",
     availability: [
       { platform: "Netflix", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Prime Video", tier: "rent", label: "Rent", price: "$3.99" }
@@ -127,7 +127,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Action / Sci-Fi",
     themeColor: "#b91c1c",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/0/00/Spider-Man_No_Way_Home_poster.jpg",
     availability: [
       { platform: "Disney+", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Prime Video", tier: "rent", label: "Rent", price: "$3.99" },
@@ -167,7 +167,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Comedy / Drama",
     themeColor: "#0284c7",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/c/cd/Trumanshow.jpg",
     availability: [
       { platform: "Pluto TV", tier: "free", label: "FREE", price: "Free" },
       { platform: "Prime Video", tier: "rent", label: "Rent", price: "$3.99" }
@@ -192,7 +192,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Biography / Drama",
     themeColor: "#b45309",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/4/4a/Oppenheimer_%28film%29.jpg",
     availability: [
       { platform: "Peacock", tier: "sub", label: "Sub", price: "$0.00" },
       { platform: "Prime Video", tier: "rent", label: "Rent", price: "$5.99" }
@@ -217,7 +217,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Sci-Fi / Action",
     themeColor: "#155e75",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg",
     availability: [
       { platform: "Prime Video", tier: "rent", label: "Rent", price: "$3.99" },
       { platform: "Apple TV+", tier: "rent", label: "Rent", price: "$3.99" }
@@ -242,7 +242,7 @@ const STREAMING_CATALOG = [
     type: "Movie",
     genre: "Thriller / Drama",
     themeColor: "#065f46",
-    poster: "",
+    poster: "https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png",
     availability: [
       { platform: "Tubi", tier: "free", label: "FREE", price: "Free" },
       { platform: "Max", tier: "sub", label: "Sub", price: "$0.00" },
