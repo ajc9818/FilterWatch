@@ -529,19 +529,44 @@ async function fetchGlobalCatalog(rawQuery, localMatches, searchId, showDropdown
             .then((data) =>
               (Array.isArray(data) ? data.slice(0, 15) : []).map((entry, idx) => {
                 const show = entry.show;
-                const networkName =
+                const rawNetwork =
                   (show.webChannel && show.webChannel.name) ||
                   (show.network && show.network.name) ||
                   "Prime Video";
-                const isFreeNetwork = ["Tubi", "Pluto TV", "The CW", "PBS"].includes(networkName);
-                const showOptions = [
-                  {
-                    platform: networkName,
+                const netLower = rawNetwork.toLowerCase();
+                const showOptions = [];
+
+                if (["fx", "fxx", "freeform", "abc", "fox"].includes(netLower)) {
+                  showOptions.push(
+                    { platform: "Hulu", tier: "sub", label: "Base Sub", price: "$0.00" },
+                    { platform: "Disney+", tier: "sub", label: "Bundle Sub", price: "$0.00" }
+                  );
+                } else if (["hbo", "adult swim", "cartoon network", "tbs", "tnt"].includes(netLower)) {
+                  showOptions.push(
+                    { platform: "HBO Max", tier: "sub", label: "Base Sub", price: "$0.00" },
+                    { platform: "Hulu", tier: "addon", label: "HBO Max Add-On", price: "+$10.99/mo" }
+                  );
+                } else if (["nbc", "bravo", "usa network", "syfy"].includes(netLower)) {
+                  showOptions.push(
+                    { platform: "Peacock", tier: "sub", label: "Base Sub", price: "$0.00" }
+                  );
+                } else if (["cbs", "comedy central", "nickelodeon", "mtv", "showtime"].includes(netLower)) {
+                  showOptions.push(
+                    { platform: "Paramount+", tier: "sub", label: "Base Sub", price: "$0.00" }
+                  );
+                } else if (["disney channel", "disney+", "national geographic"].includes(netLower)) {
+                  showOptions.push(
+                    { platform: "Disney+", tier: "sub", label: "Base Sub", price: "$0.00" }
+                  );
+                } else {
+                  const isFreeNetwork = ["tubi", "pluto tv", "the cw", "pbs"].includes(netLower);
+                  showOptions.push({
+                    platform: rawNetwork,
                     tier: isFreeNetwork ? "free" : "sub",
-                    label: isFreeNetwork ? "Free with Ads" : "Subscription",
+                    label: isFreeNetwork ? "Free with Ads" : "Base Sub",
                     price: isFreeNetwork ? "Free" : "$0.00"
-                  }
-                ];
+                  });
+                }
 
                 if (normalizeText(show.name).includes("young sheldon")) {
                   showOptions.unshift({ platform: "HBO Max", tier: "sub", label: "Base Sub", price: "$0.00" });
