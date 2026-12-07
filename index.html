@@ -40,7 +40,7 @@
 
       <div class="rail-card">
         <h2>My Subscriptions</h2>
-        <p class="rail-hint">Checked plans highlight in blue</p>
+        <p class="rail-hint">Checked plans highlight in gold</p>
         <div class="subs-grid vertical-subs" id="my-subscriptions">
           <label><input type="checkbox" value="Netflix" checked> Netflix</label>
           <label><input type="checkbox" value="Hulu" checked> Hulu</label>
@@ -54,16 +54,27 @@
       </div>
     </aside>
 
-    <!-- Center Stage: Search Bar + Streaming Results -->
+    <!-- Center Stage: AI-Assisted Search Bar + Streaming Results -->
     <section class="center-stage">
       <div class="search-panel">
         <div class="search-bar-row">
-          <input
-            type="text"
-            id="search-input"
-            placeholder="Search a movie, TV show, genre, or platform..."
-            autocomplete="off"
-          >
+          <div class="search-input-wrap">
+            <span class="ai-sparkle-icon" title="AI Smart Search Active">✨</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Ask AI or search any movie, Pixar classic, show, or mood (e.g., 'Pixar', 'Spider-Man', 'Free Sci-Fi')..."
+              autocomplete="off"
+            >
+            <!-- AI Instant Top Matches Dropdown -->
+            <div id="ai-suggestions-dropdown" class="ai-dropdown hidden">
+              <div class="ai-dropdown-header">
+                <span>✨ AI Top Matches</span>
+                <small id="ai-intent-hint">Instant smart suggestions</small>
+              </div>
+              <ul id="ai-suggestions-list" class="ai-suggestions-list"></ul>
+            </div>
+          </div>
           <button id="search-btn" type="button">Search</button>
           <button id="clear-btn" type="button" class="secondary-btn">Reset</button>
         </div>

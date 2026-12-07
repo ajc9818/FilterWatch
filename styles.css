@@ -513,3 +513,121 @@ button:hover {
   padding: 1rem;
   border-radius: 10px;
 }
+
+/* AI Smart Search Bar & Instant Top Matches Dropdown */
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.ai-sparkle-icon {
+  position: absolute;
+  left: 0.85rem;
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#search-input {
+  width: 100%;
+  padding-left: 2.35rem;
+}
+
+.ai-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  background: rgba(15, 21, 36, 0.98);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+  z-index: 50;
+  overflow: hidden;
+}
+
+.ai-dropdown.hidden {
+  display: none;
+}
+
+.ai-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.95rem;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(225, 29, 72, 0.14));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.ai-dropdown-header small {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ai-suggestions-list {
+  list-style: none;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.ai-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.95rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.12s ease;
+}
+
+.ai-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.ai-suggestion-item:hover {
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.ai-mini-poster {
+  width: 34px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ai-suggestion-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-suggestion-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #ffffff;
+  font-size: 0.92rem;
+}
+
+.ai-top-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.24);
+  color: #fbbf24;
+  padding: 0.1rem 0.42rem;
+  border-radius: 5px;
+}
+
+.ai-suggestion-meta {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
