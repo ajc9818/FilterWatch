@@ -154,7 +154,7 @@ function getFallbackPosterDataUri(title, color) {
 }
 
 async function fetchOfficialPosterForItem(item) {
-  const cacheKey = `${item.title}_${item.type}`;
+  const cacheKey = `${item.title}_${item.type}_v2`;
   if (state.posterCache[cacheKey]) {
     item.poster = state.posterCache[cacheKey];
     return;
@@ -162,10 +162,12 @@ async function fetchOfficialPosterForItem(item) {
 
   try {
     if (item.type === "Movie") {
-      const data = await fetchJsonp(
-        `https://itunes.apple.com/search?term=${encodeURIComponent(item.title)}&country=US&media=movie&entity=movie&limit=8`
-      );
-      const results = data.results || [];
+      const url = `https://itunes.apple.com/search?term=${encodeURIComponent(item.title)}&country=US&media=movie&entity=movie&limit=8`;
+      let data = await fetch(url).then((r) => r.json()).catch(() => null);
+      if (!data || !data.results || data.results.length === 0) {
+        data = await fetchJsonp(url);
+      }
+      const results = (data && data.results) || [];
       const normTarget = normalizeText(item.title);
       const bestMovie =
         results.find(
@@ -177,7 +179,7 @@ async function fetchOfficialPosterForItem(item) {
         results[0];
 
       if (bestMovie && bestMovie.artworkUrl100) {
-        const posterUrl = bestMovie.artworkUrl100.replace("100x100bb", "400x600bb");
+        const posterUrl = bestMovie.artworkUrl100.replace("100x100bb", "600x600bb");
         item.poster = posterUrl;
         state.posterCache[cacheKey] = posterUrl;
       }
@@ -198,7 +200,7 @@ async function fetchOfficialPosterForItem(item) {
 
 async function hydrateCatalogPosters() {
   const missing = STREAMING_CATALOG.filter((item) => {
-    const cacheKey = `${item.title}_${item.type}`;
+    const cacheKey = `${item.title}_${item.type}_v2`;
     if (state.posterCache[cacheKey]) {
       item.poster = state.posterCache[cacheKey];
       return false;
@@ -208,7 +210,9 @@ async function hydrateCatalogPosters() {
 
   if (missing.length === 0) return;
 
-  await Promise.all(missing.map((item) => fetchOfficialPosterForItem(item)));
+  for (const item of missing) {
+    await fetchOfficialPosterForItem(item);
+  }
   localStorage.setItem("filterwatch_posters_v1", JSON.stringify(state.posterCache));
   updateView(false);
 }
@@ -482,7 +486,7 @@ async function fetchGlobalCatalog(rawQuery, localMatches, searchId, showDropdown
                 ? `$${m.trackPrice.toFixed(2)}`
                 : "$3.99";
               const hiResPoster = m.artworkUrl100
-                ? m.artworkUrl100.replace("100x100bb", "400x600bb")
+                ? m.artworkUrl100.replace("100x100bb", "600x600bb")
                 : "";
               const palette = ["#1e3a8a", "#7f1d1d", "#0f766e", "#6b21a8", "#9a3412", "#0369a1"];
               const metaBlob = `${m.artistName || ""} ${m.collectionName || ""} ${m.longDescription || ""} ${m.trackName || ""} ${rawQuery}`;
